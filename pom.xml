@@ -16,7 +16,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>11</maven.compiler.source>
         <maven.compiler.target>11</maven.compiler.target>
-        <sonar.token>${SSONARQUBE_TOKEN}</sonar.token>
+        <sonar.token>${sqa_0e69520c2d163508e98ecac80c9527c39267f34b}</sonar.token>
         <sonar.host.url>http://16.59.135.197:9000/</sonar.host.url>
         <build.version>1.0</build.version> <!-- Default version if not overridden -->
     </properties>
