@@ -64,7 +64,7 @@
     <distributionManagement>
         <repository>
             <id>nexus</id>
-            <url>http://3.17.66.140:8081/repository/dobretech-repo/</url>
+            <url>http://18.116.10.252:8081/repository/dobretech-repo/</url>
         </repository>
         <snapshotRepository>
             <id>nexus</id>
