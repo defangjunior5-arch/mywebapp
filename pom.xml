@@ -1,12 +1,14 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" 
+<project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.example</groupId>
     <artifactId>myapp</artifactId>
-    <version>${build.version}</version> <!-- Use custom property for version -->
+    <version>${build.version}</version>
     <packaging>war</packaging>
 
     <name>DevOps Pipeline Demo DobreTech</name>
@@ -16,29 +18,32 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>11</maven.compiler.source>
         <maven.compiler.target>11</maven.compiler.target>
-        <sonar.token>${sqa_0e69520c2d163508e98ecac80c9527c39267f34b}</sonar.token>
-        <sonar.host.url>http://16.59.135.197:9000/</sonar.host.url>
-        <build.version>1.0</build.version> <!-- Default version if not overridden -->
+        <build.version>1.0</build.version>
     </properties>
 
     <dependencies>
+
         <dependency>
-            <groupId>javax.servlet</groupId>
-            <artifactId>javax.servlet-api</artifactId>
-            <version>4.0.1</version>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.1.0</version>
             <scope>provided</scope>
         </dependency>
+
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
             <version>4.13.2</version>
             <scope>test</scope>
         </dependency>
+
     </dependencies>
 
     <build>
         <finalName>myapp</finalName>
+
         <plugins>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -48,28 +53,34 @@
                     <target>11</target>
                 </configuration>
             </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
                 <version>3.3.2</version>
             </plugin>
+
             <plugin>
                 <groupId>org.sonarsource.scanner.maven</groupId>
                 <artifactId>sonar-maven-plugin</artifactId>
-                <version>3.9.1.2184</version>
+                <version>5.9.0.7382</version>
             </plugin>
+
         </plugins>
     </build>
 
     <distributionManagement>
+
         <repository>
             <id>nexus</id>
             <url>http://18.116.10.252:8081/repository/dobretech-repo/</url>
         </repository>
+
         <snapshotRepository>
             <id>nexus</id>
             <url>http://18.116.10.252:8081/repository/dobretech-repo-snap/</url>
         </snapshotRepository>
+
     </distributionManagement>
 
 </project>
