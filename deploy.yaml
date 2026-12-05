@@ -8,7 +8,7 @@
     tomcat_group: tomcat
     tomcat_install_dir: /opt/tomcat
     tomcat_symlink: /opt/tomcat/latest
-    tomcat_download_url: "https://dlcdn.apache.org/tomcat/tomcat-11/v{{ tomcat_version }}/bin/apache-tomcat-{{ tomcat_version }}.tar.gz"
+    tomcat_download_url: "https://archive.apache.org/dist/tomcat/tomcat-11/v{{ tomcat_version }}/bin/apache-tomcat-{{ tomcat_version }}.tar.gz"
     war_download_url: "http://13.60.239.5:8081/repository/dobretech-repo/com/example/myapp/1.0/myapp-1.0.war"
     war_dest: "{{ tomcat_symlink }}/webapps/myapp.war"
 
@@ -142,7 +142,6 @@
 
           [Install]
           WantedBy=multi-user.target
-      notify: Reload systemd
 
     - name: Enable and start Tomcat service
       systemd:
@@ -150,7 +149,3 @@
         enabled: yes
         state: started
         daemon_reload: yes
-
-  handlers:
-    - name: Reload systemd
-      command: systemctl daemon-reexec
